@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sonam Kol</title>
+<meta name="claude:search" content="Portfolio website of the model Sonam Kol. Browse her photos by category, see her measurements in cm or inches, and send a booking enquiry. Black and burnt orange with large studio portraits. Also: model portfolio, comp card, model book.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sonam Kol is a fashion, beauty, ethnic wear and commercial model based in Katni and Delhi, India. See her work and send a booking enquiry.">
+<meta name="theme-color" content="#080706">
+<meta property="og:title" content="Sonam Kol, model">
+<meta property="og:description" content="Fashion, beauty, ethnic wear and commercial. Katni and Delhi.">
+<meta property="og:image" content="https://sonamkolsk.github.io/sonamkolsk/img/share.jpg">
+<meta property="og:url" content="https://sonamkolsk.github.io/sonamkolsk/">
+<link rel="icon" href="img/avatar.webp">
+<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M9 4h6l1.500 3H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3.500zm3 5a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v.700l-9 6-9-6zm0 3.100V18a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9.100l-9 6z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3zm4 2.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zm4.800-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></symbol>
+</svg>
+
+<nav class="dock" aria-label="Main">
+  <a href="#home"><svg><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#about"><svg><use href="#i-user"/></svg><span>About</span></a>
+  <a href="#work"><svg><use href="#i-cam"/></svg><span>Work</span></a>
+  <a href="#contact"><svg><use href="#i-mail"/></svg><span>Contact</span></a>
+</nav>
+
+<main>
+<header class="hero" id="home">
+  <section class="profile" aria-label="Profile">
+    <div class="id">
+      <img src="img/avatar.webp" alt="" width="120" height="120">
+      <h1>Sonam Kol</h1>
+      <p>Fashion and commercial model</p>
+      <div class="round">
+        <a href="#contact" aria-label="Email Sonam"><svg><use href="#i-mail"/></svg></a>
+        <a href="https://www.instagram.com/29_sonamk/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+        <a href="#work" aria-label="See photos"><svg><use href="#i-cam"/></svg></a>
+      </div>
+      <div class="chips" aria-label="Browse work by category">
+        <a href="#work" data-cat="editorial">Editorial</a><a href="#work" data-cat="beauty">Beauty</a><a href="#work" data-cat="ethnic">Ethnic wear</a><a href="#work" data-cat="commercial">Commercial</a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Based in</dt><dd>Katni, MP and Delhi</dd></div>
+      <div><dt>Languages</dt><dd>English, Hindi</dd></div>
+      <div><dt>Travel</dt><dd>Project dependent</dd></div>
+      <div><dt>Representation</dt><dd>Direct enquiries</dd></div>
+    </dl>
+    <a class="btn" href="#contact">Send an enquiry</a>
+  </section>
+
+  <section class="stage" aria-label="Featured looks">
+    <div class="frame" id="frame"></div>
+    <div class="looks" id="looks" role="group" aria-label="Choose a look"></div>
+  </section>
+
+  <section class="measure" aria-label="Measurements">
+    <div class="head"><h2>Measurements</h2>
+      <div class="units" role="group" aria-label="Units"><button type="button" data-u="cm" aria-pressed="true">cm</button><button type="button" data-u="in" aria-pressed="false">in</button></div></div>
+    <div class="cards">
+      <div class="m white" data-m="height"><span>Height</span><b data-cm="168 cm" data-in="5′6″">168 cm</b><i class="ruler" style="--at:51%"></i><small><span data-cm="150" data-in="4′11″">150</span><span data-cm="185" data-in="6′1″">185</span></small></div>
+      <div class="m black" data-m="shoe"><span>Shoe</span><b>IND 5</b><i class="ruler" style="--at:44%"></i><small><span>1</span><span>10</span></small></div>
+      <div class="m" data-m="bust"><span>Bust</span><b data-cm="76 cm" data-in="30 in">76 cm</b></div>
+      <div class="m" data-m="waist"><span>Waist</span><b data-cm="69 cm" data-in="27 in">69 cm</b></div>
+      <div class="m" data-m="hips"><span>Hips</span><b data-cm="89 cm" data-in="35 in">89 cm</b></div>
+      <div class="m" data-m="dress"><span>Dress</span><b>XS</b></div>
+    </div>
+    <dl>
+      <div data-m="hair"><dt>Hair</dt><dd>Black, long, about <span data-cm="60 cm" data-in="24 in">60 cm</span></dd></div>
+      <div data-m="eyes"><dt>Eyes</dt><dd>Brown</dd></div>
+    </dl>
+  </section>
+</header>
+
+<section class="about" id="about">
+  <img src="img/002.webp" alt="Black and white portrait of Sonam in a beaded top" width="998" height="1500" loading="lazy">
+  <div>
+    <h2>An approachable face with an editorial edge</h2>
+    <p>Sonam Kol works between warmth and restraint. Her strength is stillness: controlled posing, precise expression, and an ease in front of the lens that reads as genuine rather than performed.</p>
+    <p>Based in Katni and working out of Delhi, she is open to brand campaigns and agency representation.</p>
+    <dl>
+      <div><dt>Photographers</dt><dd><a href="https://www.instagram.com/thisis_bharat/" target="_blank" rel="noopener">@thisis_bharat</a><br><a href="https://www.instagram.com/abhi_photographer/" target="_blank" rel="noopener">@abhi_photographer</a></dd></div>
+      <div><dt>Experience</dt><dd>Ethnic wear, jewellery, apparel</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feature">
+  <img src="img/012.webp" alt="Sonam with a bindi and a statement earring on a warm backdrop" width="844" height="1500" loading="lazy">
+  <div><h2>Ethnic wear and jewellery</h2>
+  <p>The largest part of her work so far: saree, lehenga and embroidered separates, shot in colour and in monochrome.</p>
+  <a class="btn dark" href="#work" data-cat="ethnic">See the ethnic work</a></div>
+</section>
+
+<section class="work" id="work">
+  <div class="head"><h2>Work</h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter photos"></div></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="credit">Photography by @thisis_bharat and @abhi_photographer, Delhi.</p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="intro">
+    <h2>Bookings and enquiries</h2>
+    <p>Write here and your message goes straight to Sonam’s inbox. She will reply to the email address you give.</p>
+    <ul>
+      <li><span>Email</span><a id="mail" href="mailto:sonamkol514@gmail.com">sonamkol514@gmail.com</a><button type="button" id="copy">Copy</button></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/29_sonamk/" target="_blank" rel="noopener">@29_sonamk</a></li>
+    </ul>
+  </div>
+  <form id="form" action="https://formsubmit.co/sonamkol514@gmail.com" method="POST">
+    <div class="two">
+      <label>Your name<input id="f-name" name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Your email<input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    </div>
+    <fieldset><legend>What is it for?</legend>
+      <label><input type="radio" name="project" id="p1" value="Brand campaign" checked><span>Brand campaign</span></label>
+      <label><input type="radio" name="project" id="p2" value="Editorial"><span>Editorial</span></label>
+      <label><input type="radio" name="project" id="p3" value="Ethnic wear or jewellery"><span>Ethnic wear or jewellery</span></label>
+      <label><input type="radio" name="project" id="p4" value="Agency representation"><span>Agency</span></label>
+      <label><input type="radio" name="project" id="p5" value="Something else"><span>Something else</span></label>
+    </fieldset>
+    <label>Shoot dates and city (optional)<input id="f-when" name="dates_and_city" maxlength="200"></label>
+    <label>Message<textarea id="f-msg" name="message" rows="5" required maxlength="4000"></textarea></label>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn dark" id="send">Send message</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer><p>© 2026 Sonam Kol. Images © their photographers, reproduced with permission.</p><a href="#home">Back to top</a></footer>
+
+<dialog id="box" aria-label="Photo viewer">
+  <button type="button" class="x" id="x" aria-label="Close">×</button>
+  <button type="button" class="nav prev" id="prev" aria-label="Previous photo">‹</button>
+  <figure><img id="big" alt=""><figcaption id="cap"></figcaption></figure>
+  <button type="button" class="nav next" id="next" aria-label="Next photo">›</button>
+</dialog>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
