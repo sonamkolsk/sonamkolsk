@@ -1,8 +1,7 @@
 /* Everything you are likely to change lives in this file. */
 window.SITE = {
-  // Where the contact form sends messages. After activating FormSubmit you can
-  // swap this for the random code they give you, so the form does not use the address.
-  formTo: "sonamkol514@gmail.com",
+  // Public form key from formgong.com. The dashboard there sets which inbox gets the messages.
+  formKey: "fk_avAvCR59TYLfzxw7egmmHGZD",
   email: "sonamkol514@gmail.com",
 
   // Photos in the opening screen. Pins are placed in % from the left and top.

@@ -108,25 +108,25 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   if (send.disabled) return;
   const d = Object.fromEntries(new FormData(form));
-  if (d._honey) return;
+  if (d.botcheck) return;
   const subject = `${d.project} enquiry from ${d.name}`;
   send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + S.formTo, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(40000),
-      body: JSON.stringify({ ...d, _subject: subject, _replyto: d.email, _template: 'table' })
+    const body = new FormData(form);
+    body.set('access_key', S.formKey);
+    body.set('subject', subject);
+    body.set('replyto', d.email);
+    const r = await fetch('https://formgong.com/submit', {
+      method: 'POST', headers: { Accept: 'application/json' }, body, signal: AbortSignal.timeout(40000)
     });
     const out = await r.json();
-    if (!r.ok || String(out.success) !== 'true') throw new Error(out.message);
+    if (!r.ok || out.success !== true) throw new Error(out.code || out.message);
     form.reset();
     status.textContent = 'Message sent. Sonam will reply to ' + d.email + '.';
   } catch (err) {
     console.warn('Contact form:', err);
     const text = `${d.message}\n\n${d.dates_and_city ? 'Dates and city: ' + d.dates_and_city + '\n' : ''}${d.name}\n${d.email}`;
-    if (/activ/i.test(err.message)) {
-      status.replaceChildren('This form is waiting for a one-time activation, so your message has not reached Sonam yet. Until then, please ',
-        make('a', { href: `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, textContent: 'send it from your email app' }), '.');
-    } else status.replaceChildren('We could not confirm that your message was sent. Your text is still here. You can ',
+    status.replaceChildren('We could not confirm that your message was sent. Your text is still here. You can ',
       make('a', { href: `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, textContent: 'send it from your email app' }),
       ` or write to ${S.email}.`);
   }
