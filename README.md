@@ -8,9 +8,8 @@ I work between warmth and restraint: an approachable face with an editorial edge
 
 ### [See my portfolio](https://sonamkolsk.github.io/sonamkolsk/) · [Send a booking enquiry](https://sonamkolsk.github.io/sonamkolsk/#contact)
 
-| | |
-|---|---|
-| **Work** | Editorial, beauty, ethnic wear, commercial |
+| Work | Editorial, beauty, ethnic wear, commercial |
+|:---|:---|
 | **Height** | 168 cm / 5′6″ |
 | **Languages** | English, Hindi |
 | **Travel** | Project dependent |
