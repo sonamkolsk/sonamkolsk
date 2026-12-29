@@ -113,7 +113,7 @@ form.addEventListener('submit', async e => {
   send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
   try {
     const r = await fetch('https://formsubmit.co/ajax/' + S.formTo, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20000),
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(40000),
       body: JSON.stringify({ ...d, _subject: subject, _replyto: d.email, _template: 'table' })
     });
     const out = await r.json();
@@ -123,7 +123,10 @@ form.addEventListener('submit', async e => {
   } catch (err) {
     console.warn('Contact form:', err);
     const text = `${d.message}\n\n${d.dates_and_city ? 'Dates and city: ' + d.dates_and_city + '\n' : ''}${d.name}\n${d.email}`;
-    status.replaceChildren('We could not confirm that your message was sent. Your text is still here. You can ',
+    if (/activ/i.test(err.message)) {
+      status.replaceChildren('This form is waiting for a one-time activation, so your message has not reached Sonam yet. Until then, please ',
+        make('a', { href: `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, textContent: 'send it from your email app' }), '.');
+    } else status.replaceChildren('We could not confirm that your message was sent. Your text is still here. You can ',
       make('a', { href: `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`, textContent: 'send it from your email app' }),
       ` or write to ${S.email}.`);
   }
